@@ -163,13 +163,13 @@
     textarea { resize: vertical; min-height: 88px; }
 
     .btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    button {
+    button, a.btn-pro {
       border-radius: 11px; border: 1px solid transparent; padding: 10px 15px;
-      font-size: 13px; font-weight: 700; cursor: pointer;
+      font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center;
       background: linear-gradient(135deg, var(--amber-bright), var(--amber)); color: var(--amber-ink);
       transition: transform 0.12s ease, filter 0.15s ease, opacity 0.15s ease;
     }
-    button:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+    button:hover:not(:disabled), a.btn-pro:hover { filter: brightness(1.06); transform: translateY(-1px); }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
     button.ghost { background: var(--surface-2); color: var(--text); border-color: var(--line); }
     button.ghost.active { border-color: var(--amber-bright); color: var(--amber-bright); background: rgba(245, 158, 11, 0.12); }
@@ -247,6 +247,7 @@
           <button id="privacyBtn" class="ghost" type="button">Modo sigilo: OFF</button>
           <button id="exportJsonBtn" class="ghost" type="button">JSON</button>
           <button id="exportCsvBtn" class="ghost" type="button">CSV</button>
+          <a id="proBtn" class="btn-pro" href="https://kiwify.app/Hxe85uB" target="_blank" rel="noopener noreferrer">Assinar Pro</a>
         </div>
       </div>
     </header>
@@ -389,6 +390,8 @@
       query, orderBy, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
+    const KIWIFY_CHECKOUT_URL = "https://kiwify.app/Hxe85uB";
+
     const firebaseConfig = {
       apiKey: "AIzaSyDkzFZR-0rGn8hUtJVDfxNJFfd2T7D2pSk",
       authDomain: "alibilog.firebaseapp.com",
@@ -408,6 +411,7 @@
       sessionPrimary: document.getElementById("sessionPrimary"),
       sessionSecondary: document.getElementById("sessionSecondary"),
       privacyBtn: document.getElementById("privacyBtn"),
+      proBtn: document.getElementById("proBtn"),
       lockBtn: document.getElementById("lockBtn"),
       unlockBtn: document.getElementById("unlockBtn"),
       vaultCard: document.getElementById("vaultCard"),
@@ -660,6 +664,15 @@
 
     els.motivo.addEventListener("input", () => {
       els.motivoCount.textContent = `${els.motivo.value.length} / 1000`;
+    });
+
+    els.proBtn.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      const url = new URL(KIWIFY_CHECKOUT_URL);
+      if (currentUser?.email) {
+        url.searchParams.set("email", currentUser.email);
+      }
+      window.open(url.toString(), "_blank", "noopener,noreferrer");
     });
 
     els.privacyBtn.addEventListener("click", () => {
